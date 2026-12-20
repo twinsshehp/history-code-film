@@ -1,0 +1,42 @@
+{
+  "master_file": "default_master.m4a",
+  "duration": 246.6,
+  "voiceover_allowed": false,
+  "note": "Place your royalty-free BGM file at assets/bgm/default_master.m4a or pass --bgm to scripts/build_film.py.",
+  "sections": [
+    {
+      "id": "intro_hook",
+      "start": 0.0,
+      "end": 9.8,
+      "mood": "悬念铺垫 · 电子钢琴反复动机",
+      "cue": "开场大殿 / 标题燃火 / 抛出一句话核心反差"
+    },
+    {
+      "id": "drop_1_action",
+      "start": 9.8,
+      "end": 170.5,
+      "mood": "强节奏推进 · 电子律动与戏剧铺陈",
+      "cue": "9.80s 强鼓点爆发切入第 1 幕高冲击场景，后续每 10-25 秒随重拍切换章节并驱动左上角年份/年龄/核心计数器递减"
+    },
+    {
+      "id": "quiet_pivot",
+      "start": 170.5,
+      "end": 192.0,
+      "mood": "骤然寂静 · 独奏钢琴转折",
+      "cue": "情绪陡降名场面，画面留白加极简金句"
+    },
+    {
+      "id": "climax_finale",
+      "start": 192.0,
+      "end": 246.6,
+      "mood": "古风抒情高潮 -> 钢琴渐弱收尾",
+      "cue": "回忆闪回、白发垂暮、大雪孤梅、终局收尾金句与纯钢琴余韵落幕"
+    }
+  ],
+  "short_mode_splice": {
+    "description": "当成片短于完整曲目时，保留前奏与重拍律动段，经 1.8s 交叉淡化无缝衔接末尾高潮与渐弱尾音。",
+    "tail_start_sec": 218.5,
+    "tail_end_sec": 246.6,
+    "crossfade_sec": 1.8
+  }
+}

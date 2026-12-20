@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>扶不起的阿斗 · 纯代码动画复刻演示</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0a0605;
+    }
+    canvas {
+      display: block;
+      width: 1920px;
+      height: 1080px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" width="1920" height="1080"></canvas>
+  <script type="module">
+    import { W, H, clamp, drawSubtitle, drawWatermark } from './src/utils.js';
+    import { sceneOpening, sceneChangban, sceneRegency } from './src/scenes-early.js';
+    import {
+      sceneMourning, sceneVanish, sceneTemple,
+      sceneLuoyang, sceneSnow, sceneFinale,
+    } from './src/scenes-late.js';
+
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+
+    const SCENE_MAP = {
+      opening: sceneOpening,
+      changban: sceneChangban,
+      regency: sceneRegency,
+      mourning: sceneMourning,
+      vanish: sceneVanish,
+      temple: sceneTemple,
+      luoyang: sceneLuoyang,
+      snow: sceneSnow,
+      finale: sceneFinale,
+    };
+
+    const res = await fetch('./assets/timeline.json');
+    const TL = await res.json();
+    window.DUR = TL.duration;
+    window.TL = TL;
+
+    function findScene(t) {
+      for (const s of TL.scenes) {
+        if (t >= s.start && t < s.end) return s;
+      }
+      return TL.scenes[TL.scenes.length - 1];
+    }
+
+    function findLine(t) {
+      for (const l of TL.lines) {
+        if (t >= l.segStart && t < l.segEnd) return l;
+      }
+      return null;
+    }
+
+    window.render = function render(t) {
+      ctx.clearRect(0, 0, W, H);
+      const sc = findScene(t);
+      const localT = Math.max(0, t - sc.start);
+      const scDur = Math.max(0.001, sc.end - sc.start);
+
+      const fn = SCENE_MAP[sc.scene] || sceneOpening;
+      fn(ctx, t, localT, scDur);
+
+      // Draw active synced subtitle (except finale which renders its own centered hero line)
+      const line = findLine(t);
+      if (line && sc.scene !== 'finale') {
+        const speakDur = Math.max(0.2, line.end - line.start);
+        const speakP = clamp((t - line.start + 0.12) / speakDur, 0, 1);
+        const fadeIn = clamp((t - line.start + 0.18) / 0.25, 0, 1);
+        const fadeOut = clamp((line.segEnd - t) / 0.28, 0, 1);
+        const isMulti = line.display.includes('\n');
+        drawSubtitle(ctx, {
+          text: line.display,
+          highlight: line.highlight,
+          progress: speakP,
+          x: sc.scene === 'opening' ? W * 0.5 : 108,
+          y: isMulti ? H - 235 : H - 148,
+          align: sc.scene === 'opening' ? 'center' : 'left',
+          size: sc.scene === 'opening' ? 56 : 64,
+          alpha: fadeIn * fadeOut,
+        });
+      }
+
+      // Smooth cross-fade black dip at hard chapter cuts (skip flame wipe from opening->changban)
+      if (sc.scene !== 'opening' && sc.scene !== 'changban' && localT < 0.28) {
+        ctx.fillStyle = `rgba(0,0,0,${(1 - localT / 0.28).toFixed(3)})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+      if (sc.scene === 'finale' && scDur - localT < 0.65) {
+        ctx.fillStyle = `rgba(0,0,0,${(1 - (scDur - localT) / 0.65).toFixed(3)})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      drawWatermark(ctx, sc.scene === 'finale' ? 0.5 : 0.7);
+    };
+
+    // Wait for system serif fonts to be ready before unlocking headless renderer
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+    window.render(0);
+    window.READY = true;
+  </script>
+</body>
+</html>

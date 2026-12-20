@@ -1,0 +1,80 @@
+{
+  "title": "《扶不起的阿斗：信上的人用完了》",
+  "mode": "short",
+  "voiceover": false,
+  "bgm": "default_master.m4a",
+  "duration": 78.0,
+  "scenes": [
+    { "scene": "opening",  "start": 0.0,  "end": 9.8 },
+    { "scene": "changban", "start": 9.8,  "end": 19.0 },
+    { "scene": "regency",  "start": 19.0, "end": 28.0 },
+    { "scene": "mourning", "start": 28.0, "end": 36.0 },
+    { "scene": "vanish",   "start": 36.0, "end": 45.0 },
+    { "scene": "temple",   "start": 45.0, "end": 53.0 },
+    { "scene": "luoyang",  "start": 53.0, "end": 62.5 },
+    { "scene": "snow",     "start": 62.5, "end": 70.0 },
+    { "scene": "finale",   "start": 70.0, "end": 78.0 }
+  ],
+  "lines": [
+    {
+      "id": "s1_a", "scene": "opening",
+      "display": "全天下都叫你，扶不起的阿斗。", "highlight": "扶不起的阿斗",
+      "segStart": 0.4, "start": 0.6, "end": 3.8, "segEnd": 4.6
+    },
+    {
+      "id": "s1_b", "scene": "opening",
+      "display": "可信上的人，你一个一个全用完了。", "highlight": "全用完了",
+      "segStart": 4.7, "start": 4.9, "end": 8.4, "segEnd": 9.2
+    },
+    {
+      "id": "s2_a", "scene": "changban",
+      "display": "公元 208 年，长坂坡漫天大火。", "highlight": "漫天大火",
+      "segStart": 10.0, "start": 10.2, "end": 13.4, "segEnd": 14.1
+    },
+    {
+      "id": "s2_b", "scene": "changban",
+      "display": "赵子龙一个人往回冲，\n把两岁的你抱了出来。", "highlight": "赵子龙",
+      "segStart": 14.2, "start": 14.4, "end": 18.0, "segEnd": 18.9
+    },
+    {
+      "id": "s3_a", "scene": "regency",
+      "display": "十七岁登基，你把大权全交给了相父。", "highlight": "全交给了相父",
+      "segStart": 19.3, "start": 19.5, "end": 22.8, "segEnd": 23.5
+    },
+    {
+      "id": "s3_b", "scene": "regency",
+      "display": "要么傻，要么极懂放手。", "highlight": "极懂放手",
+      "segStart": 23.6, "start": 23.8, "end": 27.0, "segEnd": 27.9
+    },
+    {
+      "id": "s4_a", "scene": "mourning",
+      "display": "234 年五丈原星落，你穿白衣哭了三天。", "highlight": "哭了三天",
+      "segStart": 28.4, "start": 28.6, "end": 34.6, "segEnd": 35.8
+    },
+    {
+      "id": "s4_b", "scene": "vanish",
+      "display": "此后二十年，信上的人一个一个走了。", "highlight": "一个一个",
+      "segStart": 36.4, "start": 36.6, "end": 43.6, "segEnd": 44.8
+    },
+    {
+      "id": "s4_c", "scene": "temple",
+      "display": "邓艾兵临城下，五皇子先杀妻儿，再杀自己。", "highlight": "先杀妻儿",
+      "segStart": 45.4, "start": 45.6, "end": 51.6, "segEnd": 52.8
+    },
+    {
+      "id": "s5_a", "scene": "luoyang",
+      "display": "你交出 94 万人名册，左右皆笑，从此你是阿斗。", "highlight": "从此你是阿斗",
+      "segStart": 53.5, "start": 53.7, "end": 61.0, "segEnd": 62.2
+    },
+    {
+      "id": "s6_a", "scene": "snow",
+      "display": "271 年，你死在洛阳。", "highlight": "死在洛阳",
+      "segStart": 63.1, "start": 63.3, "end": 68.5, "segEnd": 69.8
+    },
+    {
+      "id": "s6_b", "scene": "finale",
+      "display": "相父，信上的人，我用完了。", "highlight": "我用完了",
+      "segStart": 70.2, "start": 70.5, "end": 76.5, "segEnd": 77.8
+    }
+  ]
+}
