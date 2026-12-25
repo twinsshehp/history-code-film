@@ -74,7 +74,7 @@
 
 打开你的 AI 助手（Claude Code / Codex / Antigravity / Cursor 等），**直接复制下面整段话发给它**：
 
-> 请帮我安装并配置开源 Skill `https://github.com/twinsshehp/history-code-film`：
+> 请帮我安装并配置 Skill `https://github.com/twinsshehp/history-code-film`：
 > 1. 把这个仓库克隆到我当前 AI 工具对应的 skills 目录（例如 `~/.agents/skills/history-code-film`、`~/.claude/skills/history-code-film` 或 `~/.codex/skills/history-code-film`）。
 > 2. 检查我电脑上是否已经安装了 `python3`（3.9+）、`node`（18+）和 `ffmpeg`；如果缺哪个，请帮我安装好（macOS 优先用 Homebrew，Windows 用 winget）。
 > 3. 进入刚装好的 `history-code-film` 目录，安装 `playwright` 并下载它需要的 Chromium 浏览器内核（`npm install playwright && npx playwright install chromium`）。
@@ -93,7 +93,7 @@
 这是本工具的刻意设计。很多 AI 历史视频一开口就是机械播音腔，观众听两秒就划走了。这套模板主打「大字短句 + 强节奏配乐 + 左上角数字变化」，让观众静下心看画面和文字，完播率反而更高。
 
 **2. 导出一条视频要多久？收费吗？**  
-完全免费，全部在你自己电脑本地生成，不消耗任何视频生成网站的积分。普通电脑渲染一条 1 分钟出头的 1080p 视频，大约只需要半分钟到 1 分钟左右。
+个人学习、研究与非商业体验完全免费，全部在你自己电脑本地生成，不消耗任何视频生成网站的积分；如需用于任何商业用途，须先获得作者书面授权（详见文末 License 说明）。普通电脑渲染一条 1 分钟出头的 1080p 视频，大约只需要半分钟到 1 分钟左右。
 
 **3. 只能做中国古代历史人物吗？**  
 内置的现成背景模板是汉唐古风大殿（支持朝堂、阳光、灵堂白幡、红灯笼宴席 4 种氛围切换），做三国、秦汉、唐宋人物最顺手、最快；如果你想做战场、雪山、城墙或其他时代的故事，也可以直接跟 AI 说，AI 会按你的描述现场画出新场景。
@@ -114,7 +114,8 @@
 history-code-film/
 ├── SKILL.md                             # AI Agent 技能主规范
 ├── README.md                            # 使用说明
-├── LICENSE                              # MIT 协议
+├── LICENSE                              # PolyForm Noncommercial License 1.0.0（非商用许可）
+├── NOTICE                               # 版权与必填声明（Required Notice）
 ├── assets/bgm/bgm_beats.json            # 音乐节拍配置（可按自己的曲子微调重拍秒数）
 ├── references/SCRIPT_AND_BEAT_GUIDE.md  # 无旁白第二人称剧本与卡点写作指南
 ├── scripts/
@@ -148,6 +149,10 @@ python3 scripts/build_film.py \
 
 </details>
 
-## License
+## License 与商业授权
 
-MIT
+本项目采用 **[PolyForm Noncommercial License 1.0.0](LICENSE)**（SPDX：`PolyForm-Noncommercial-1.0.0`）发布。
+
+- **允许的免费用途**：个人学习、研究、实验测试与非营利用途可免费使用、修改与分发（二次分发时须完整保留 `LICENSE` 文件及 `NOTICE` 中的 `Required Notice` 版权声明）。
+- **禁止未经授权的商业用途**：未经作者书面授权，严禁将本项目（含全部或部分代码、模板、脚本、Skill 规范及衍生作品）用于任何商业用途，包括但不限于商用内容变现与商单制作、对外提供付费服务或 SaaS／API、二次打包售卖、付费培训课程、MCN／团队／企业商业生产等。
+- **申请商业授权**：如需用于任何商业场景，请先通过本仓库 [GitHub Issues](https://github.com/twinsshehp/history-code-film/issues) 联系作者 `twinsshehp` 获取正式书面授权。
